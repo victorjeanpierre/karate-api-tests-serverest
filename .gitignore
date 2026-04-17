@@ -1,0 +1,50 @@
+# --- Maven ---
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.restoreBackup
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# No ignorar el wrapper si lo usas
+!.mvn/wrapper/maven-wrapper.jar
+
+# --- Karate / Logs ---
+karate.log
+karate.log.1
+*.log
+surefire-reports/
+karate-reports/
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.idea_modules/
+
+# --- VS Code ---
+.vscode/
+.history/
+*.code-workspace
+
+# --- Eclipse ---
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# --- Sistema Operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Datos temporales ---
+.temp/
+.tmp/

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="/createUser (snapshot).feature">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/createUser (snapshot).feature" />
+              <option name="originalContent" value="Feature: Registrar usuario&#10;&#10;  Background:&#10;    * url baseUrl&#10;&#10;  Scenario: Crear un nuevo usuario&#10;    Given path 'usuarios'&#10;    And request&#10;    &quot;&quot;&quot;&#10;    {&#10;      &quot;nome&quot;: &quot;Usuario QA&quot;,&#10;      &quot;email&quot;: &quot;usuarioqa123@test.com&quot;,&#10;      &quot;password&quot;: &quot;123456&quot;,&#10;      &quot;administrador&quot;: &quot;true&quot;&#10;    }&#10;    &quot;&quot;&quot;&#10;    When method POST&#10;    Then status 201&#10;    And match response.message == &quot;Cadastro realizado com sucesso&quot;" />
+              <option name="updatedContent" value="Feature: Registrar usuario&#10;&#10;  Background:&#10;    * url baseUrl&#10;    * def random = java.util.UUID.randomUUID() + ''&#10;    * def email = 'usuarioqa_' + random + '@test.com'&#10;&#10;  Scenario: Crear y eliminar un nuevo usuario&#10;    Given path 'usuarios'&#10;    And request&#10;    &quot;&quot;&quot;&#10;    {&#10;      &quot;nome&quot;: &quot;Usuario QA&quot;,&#10;      &quot;email&quot;: #(email),&#10;      &quot;password&quot;: &quot;123456&quot;,&#10;      &quot;administrador&quot;: &quot;true&quot;&#10;    }&#10;    &quot;&quot;&quot;&#10;    When method POST&#10;    Then status 201&#10;    And match response.message == &quot;Cadastro realizado com sucesso&quot;&#10;    * def userId = response._id&#10;&#10;    Given path 'usuarios', userId&#10;    When method DELETE&#10;    Then status 200" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="/deleteUser (snapshot).feature">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="/deleteUser (snapshot).feature" />
+              <option name="originalContent" value="Feature: Eliminar usuario&#10;&#10;  Background:&#10;    * url baseUrl&#10;&#10;  Scenario: Eliminar usuario existente&#10;    Given path 'usuarios'&#10;    When method GET&#10;    Then status 200&#10;    * def userId = response.usuarios[0]._id&#10;&#10;    Given path 'usuarios', userId&#10;    When method DELETE&#10;    Then status 200" />
+              <option name="updatedContent" value="Feature: Eliminar usuario&#10;&#10;  Background:&#10;    * url baseUrl&#10;    * def random = java.util.UUID.randomUUID() + ''&#10;    * def email = 'usuariodelete_' + random + '@test.com'&#10;&#10;  Scenario: Crear y eliminar un usuario sin carritos&#10;    # Crear usuario&#10;    Given path 'usuarios'&#10;    And request&#10;    &quot;&quot;&quot;&#10;    {&#10;      &quot;nome&quot;: &quot;Usuario Delete&quot;,&#10;      &quot;email&quot;: #(email),&#10;      &quot;password&quot;: &quot;123456&quot;,&#10;      &quot;administrador&quot;: &quot;true&quot;&#10;    }&#10;    &quot;&quot;&quot;&#10;    When method POST&#10;    Then status 201&#10;    And match response.message == &quot;Cadastro realizado com sucesso&quot;&#10;    * def userId = response._id&#10;&#10;    # Eliminar usuario creado&#10;    Given path 'usuarios', userId&#10;    When method DELETE&#10;    Then status 200" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
